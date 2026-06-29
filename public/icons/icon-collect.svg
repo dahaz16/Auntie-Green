@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>icon-collect</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="24" height="24"></rect>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="icon-collect">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <use id="矩形" fill-opacity="0" fill="#D8D8D8" xlink:href="#path-1"></use>
+            <text id="􀋂" mask="url(#mask-2)" font-family="SFCompact-Regular, SF Compact" font-size="19" font-weight="normal" line-spacing="22" fill="#373737">
+                <tspan x="-6.46174907" y="9.08447266">􀋂</tspan>
+            </text>
+        </g>
+    </g>
+</svg>

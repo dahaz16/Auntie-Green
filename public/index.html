@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>大绿婶 · 找笔记</title>
+  <link rel="stylesheet" href="./styles.css?v=20260629-icons-png1" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span>大绿婶</span>
+        <button class="collapse-icon" type="button" aria-label="收起导航">☰</button>
+      </div>
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item active" type="button" data-nav="notes"><img src="./icons/icon-notes.png" alt="" />找笔记</button>
+        <button class="nav-item" type="button" data-nav="research"><img src="./icons/icon-topic-library.png" alt="" />工作调研</button>
+        <button class="nav-item" type="button" data-nav="accounts"><img src="./icons/icon-account.png" alt="" />对标账号</button>
+        <button class="nav-item" type="button" data-nav="topics"><img src="./icons/icon-topic-library.png" alt="" />选题库</button>
+        <button class="nav-item" type="button" data-nav="works"><img src="./icons/icon-my-work.png" alt="" />我的作品</button>
+        <button class="nav-item" type="button" data-nav="archive"><img src="./icons/icon-archive.png" alt="" />精华沉淀</button>
+        <button class="nav-item" type="button" data-nav="settings"><img src="./icons/icon-settings.png" alt="" />设置</button>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <section id="listView" class="view view-list">
+        <header class="page-head">
+          <div class="title-block">
+            <h1>找笔记</h1>
+            <p class="subtitle">调用 skill 后，AI 抓取到的爆款帖子及分析将展示在这里</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn danger" type="button" id="emergencyStopBtn">停止抓取</button>
+            <button class="btn" type="button" id="taskRecordBtn">任务记录</button>
+            <button class="btn primary" type="button" id="configRuleBtn">抓取与分析配置</button>
+          </div>
+        </header>
+
+        <section class="toolbar" aria-label="筛选条件">
+          <div class="toolbar-group search-group">
+            <div class="field long">
+              <label for="keywordInput">全盘搜索</label>
+              <div class="input-wrap">
+                <input class="input search" id="keywordInput" placeholder="标题 / 账号 / 内容 / 标签 / 分析 / 备注 / 抓取关键词" />
+                <span class="search-icon" aria-hidden="true"></span>
+              </div>
+            </div>
+            <button class="btn primary" type="button" id="searchBtn">查询</button>
+          </div>
+          <div class="toolbar-group filter-group">
+            <div class="field short favorite-filter">
+              <label>好笔记筛选</label>
+              <div class="select" data-filter="favoriteFilter">
+                <button class="select-trigger" type="button">全部 <span class="select-arrow" aria-hidden="true"></span></button>
+                <div class="select-menu">
+                  <button class="select-option active" type="button" data-value="all">全部 <span>✓</span></button>
+                  <button class="select-option" type="button" data-value="favorite">好笔记</button>
+                </div>
+              </div>
+            </div>
+            <div class="sort-cluster">
+              <div class="field medium">
+                <label>笔记排序</label>
+                <div class="select" data-filter="sortField">
+                  <button class="select-trigger" type="button">按发布日期 <span class="select-arrow" aria-hidden="true"></span></button>
+                  <div class="select-menu">
+                    <button class="select-option active" type="button" data-value="publishDate">按发布日期 <span>✓</span></button>
+                    <button class="select-option" type="button" data-value="comments">评论数</button>
+                    <button class="select-option" type="button" data-value="likes">点赞数</button>
+                    <button class="select-option" type="button" data-value="collects">收藏数</button>
+                    <button class="select-option" type="button" data-value="captureTime">按抓取时间</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field short">
+                <label>规则</label>
+                <div class="select" data-filter="sortDirection">
+                  <button class="select-trigger" type="button">由近到远 <span class="select-arrow" aria-hidden="true"></span></button>
+                  <div class="select-menu">
+                    <button class="select-option active" type="button" data-value="desc">由近到远 <span>✓</span></button>
+                    <button class="select-option" type="button" data-value="asc">由远到近</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="笔记类型">
+          <button class="tab active" type="button" data-tab="image">图文笔记</button>
+          <button class="tab" type="button" data-tab="video">视频笔记</button>
+        </div>
+
+        <section id="imagePanel">
+          <div class="table-region">
+            <div class="table-scroll">
+              <table id="noteTable">
+                <thead>
+                  <tr>
+                    <th aria-label="好笔记"></th>
+                    <th>图片</th>
+                    <th>标题</th>
+                    <th>发布日期</th>
+                    <th>账号名称</th>
+                    <th>点赞</th>
+                    <th>收藏</th>
+                    <th>评论</th>
+                    <th>笔记内容</th>
+                    <th class="video-transcript-col">视频逐字稿</th>
+                    <th>标签</th>
+                    <th>封面分析</th>
+                    <th>内容分析</th>
+                    <th>评论分析</th>
+                    <th>爆点分析</th>
+                    <th>备注</th>
+                    <th>抓取关键词</th>
+                    <th>抓取时间</th>
+                    <th class="sticky-action">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="noteTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mobile-list" id="mobileList"></div>
+          <div class="footer">
+            <span id="totalText">共 0 条</span>
+            <span class="pager">‹ <strong>1</strong> ›</span>
+            <span>每页</span>
+            <span class="page-size">50 <span class="select-arrow" aria-hidden="true"></span></span>
+            <span>条</span>
+          </div>
+        </section>
+      </section>
+
+      <section id="researchView" class="view view-list" hidden>
+        <header class="page-head">
+          <div class="title-block">
+            <h1>工作调研</h1>
+            <p class="subtitle">大绿婶整理到的调研资料会展示在这里</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn danger" type="button" id="researchEmergencyStopBtn">停止抓取</button>
+            <button class="btn" type="button" id="researchTaskRecordBtn">任务记录</button>
+            <button class="btn primary" type="button" id="researchConfigRuleBtn">抓取与分析配置</button>
+          </div>
+        </header>
+
+        <section class="toolbar" aria-label="工作调研筛选条件">
+          <div class="toolbar-group search-group">
+            <div class="field long">
+              <label for="researchKeywordInput">全盘搜索</label>
+              <div class="input-wrap">
+                <input class="input search" id="researchKeywordInput" placeholder="标题 / 账号 / 内容 / 标签 / AI 总结 / 备注 / 抓取关键词" />
+                <span class="search-icon" aria-hidden="true"></span>
+              </div>
+            </div>
+            <button class="btn primary" type="button" id="researchSearchBtn">查询</button>
+          </div>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="工作调研资料类型">
+          <button class="tab active" type="button" data-research-tab="image">图文笔记</button>
+          <button class="tab" type="button" data-research-tab="video">视频笔记</button>
+        </div>
+
+        <div class="table-region">
+          <div class="table-scroll">
+            <table id="researchTable">
+              <thead>
+                <tr>
+                  <th aria-label="重点资料"></th>
+                  <th>图片</th>
+                  <th>标题</th>
+                  <th>发布日期</th>
+                  <th>账号名称</th>
+                  <th>点赞</th>
+                  <th>收藏</th>
+                  <th>评论</th>
+                  <th>笔记内容</th>
+                  <th class="video-transcript-col">视频逐字稿</th>
+                  <th>标签</th>
+                  <th>AI 总结</th>
+                  <th>备注</th>
+                  <th>抓取关键词</th>
+                  <th>抓取时间</th>
+                  <th class="sticky-action">操作</th>
+                </tr>
+              </thead>
+              <tbody id="researchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="mobile-list" id="researchMobileList"></div>
+        <div class="footer">
+          <span id="researchTotalText">共 0 条</span>
+          <span class="pager">‹ <strong>1</strong> ›</span>
+          <span>每页</span>
+        </div>
+      </section>
+
+      <section id="detailView" class="view view-detail" hidden>
+        <div class="detail-scroll" id="detailScroll">
+          <div class="breadcrumb"><button class="btn text" type="button" id="detailBackBtn">找笔记</button><span>&gt;</span><span>笔记详情</span></div>
+          <div class="detail-layout">
+            <div class="detail-content">
+              <div class="detail-header" id="detailHeader"></div>
+              <div class="detail-main" id="detailMain">
+                <textarea id="detailRemark" class="detail-remark-input" rows="5" aria-label="备注"></textarea>
+              </div>
+            </div>
+            <aside class="detail-media" id="detailMedia"></aside>
+          </div>
+        </div>
+        <footer class="detail-actions">
+          <div class="detail-actions-right">
+            <button class="btn danger-outline" type="button" id="detailDeleteBtn">删除笔记</button>
+            <button class="btn" type="button" id="detailCancelBtn">返回</button>
+            <button class="btn primary" type="button" id="detailSaveRemarkBtn">保存</button>
+          </div>
+        </footer>
+      </section>
+
+      <section id="researchDetailView" class="view view-detail" hidden>
+        <div class="detail-scroll" id="researchDetailScroll">
+          <div class="breadcrumb"><button class="btn text" type="button" id="researchDetailBackBtn">工作调研</button><span>&gt;</span><span>资料详情</span></div>
+          <div class="detail-layout">
+            <div class="detail-content">
+              <div class="detail-header" id="researchDetailHeader"></div>
+              <div class="detail-main" id="researchDetailMain"></div>
+            </div>
+            <aside class="detail-media" id="researchDetailMedia"></aside>
+          </div>
+        </div>
+        <footer class="detail-actions">
+          <div class="detail-actions-right">
+            <button class="btn danger-outline" type="button" id="researchDetailDeleteBtn">删除资料</button>
+            <button class="btn" type="button" id="researchDetailCancelBtn">返回</button>
+            <button class="btn primary" type="button" id="researchDetailSaveRemarkBtn">保存</button>
+          </div>
+        </footer>
+      </section>
+
+      <section id="emptyView" class="view view-empty" hidden>
+        <header class="page-head simple-head">
+          <div class="title-block">
+            <h1 id="emptyTitle">对标账号</h1>
+          </div>
+        </header>
+        <div class="empty-feature feature-empty">
+          <img src="./images/empty-surprised.jpg" alt="" />
+          <p>诶？你咋进来了<br />婶子还没准备好</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="capture-status-panel" id="captureStatusPanel" aria-live="polite" hidden></section>
+
+  <div class="modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+    <div class="modal confirm-modal">
+      <div class="modal-head">
+        <h2 id="deleteConfirmTitle">删除笔记</h2>
+        <button class="btn icon" type="button" data-close="deleteConfirmModal" aria-label="关闭"><img src="./icons/icon-close.png" alt="" /></button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-copy">要删除这篇笔记吗？删除后，本地保存的此条笔记数据也将被删除</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="deleteConfirmModal">取消</button>
+        <button class="btn danger" type="button" id="confirmDeleteBtn">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="commentsModal" role="dialog" aria-modal="true" aria-labelledby="commentsModalTitle">
+    <div class="modal comments-modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="commentsModalTitle">评论内容</h2>
+          <p class="modal-subtitle" id="commentsModalSubtitle"></p>
+        </div>
+        <button class="btn icon" type="button" data-close="commentsModal" aria-label="关闭"><img src="./icons/icon-close.png" alt="" /></button>
+      </div>
+      <div class="modal-body comments-modal-body" id="commentsModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="taskTitle">任务记录</h2>
+        <button class="btn icon" type="button" data-close="taskModal" aria-label="关闭"><img src="./icons/icon-close.png" alt="" /></button>
+      </div>
+      <div class="modal-body">
+        <div class="task-list" id="taskList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="configTitle">抓取与分析配置</h2>
+        <button class="btn icon" type="button" data-close="configModal" aria-label="关闭"><img src="./icons/icon-close.png" alt="" /></button>
+      </div>
+      <div class="modal-body">
+        <div class="config-tabs" role="tablist" aria-label="配置类型">
+          <button class="config-tab active" type="button" data-config-tab="capture">抓取规则</button>
+          <button class="config-tab" type="button" data-config-tab="analysis">AI 分析规则</button>
+        </div>
+        <form class="form-grid config-panel active" id="captureConfigPanel">
+          <div class="field full">
+            <label for="viralDefinitionPrompt">爆款定义</label>
+            <textarea id="viralDefinitionPrompt">如何判断一篇笔记是否属于爆款，并说明需要重点关注哪些信号。</textarea>
+          </div>
+        </form>
+        <form class="form-grid config-panel" id="analysisConfigPanel">
+          <div class="field full">
+            <label for="imagePrompt">封面分析</label>
+            <textarea id="imagePrompt">如何从图片维度判断它对爆点是否有价值，并说明为什么。</textarea>
+          </div>
+          <div class="field full">
+            <label for="contentPrompt">内容分析</label>
+            <textarea id="contentPrompt">如何从内容维度判断它对爆点是否有价值，并说明为什么。</textarea>
+          </div>
+          <div class="field full">
+            <label for="commentPrompt">评论分析</label>
+            <textarea id="commentPrompt">如何从评论维度判断它对爆点是否有价值，并说明为什么。</textarea>
+          </div>
+          <div class="field full">
+            <label for="viralPrompt">爆点分析</label>
+            <textarea id="viralPrompt">如何综合判断这篇笔记为什么是爆点，并说明值得借鉴的原因。</textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close="configModal">取消</button>
+        <button class="btn primary" type="button" id="saveConfigBtn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop media-backdrop" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaTitle">
+    <div class="modal media-modal-shell">
+      <div class="modal-head">
+        <h2 id="mediaTitle">查看素材</h2>
+        <button class="btn icon" type="button" data-action="closeMedia" aria-label="关闭"><img src="./icons/icon-close.png" alt="" /></button>
+      </div>
+      <div class="modal-body media-modal-body">
+        <button class="btn icon media-nav prev" type="button" data-action="mediaPrev" aria-label="上一张"><img src="./icons/icon-arrow-left.png" alt="" /></button>
+        <div class="media-stage" id="mediaStage"></div>
+        <button class="btn icon media-nav next" type="button" data-action="mediaNext" aria-label="下一张"><img src="./icons/icon-arrow-right.png" alt="" /></button>
+      </div>
+      <div class="image-index media-index" id="mediaIndex"></div>
+    </div>
+  </div>
+
+  <div class="toast-layer" id="toastLayer" aria-live="polite" aria-atomic="false">
+    <div class="toast progress-toast" id="transcriptionToast"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="floating-tooltip" id="floatingTooltip"></div>
+
+  <script type="module" src="./app.js?v=20260626-status1"></script>
+</body>
+</html>
