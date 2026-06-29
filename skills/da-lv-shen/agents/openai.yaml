@@ -1,0 +1,7 @@
+interface:
+  display_name: "大绿婶"
+  short_description: "小红书爆款笔记采集分析工作流：覆盖图文/视频，只读采集、转写、AI 分析、资料归档和网页工作台"
+  brand_color: "#5D9FB6"
+  default_prompt: "孩儿啊，用 $da-lv-shen 帮我找小红书爆款笔记，分析为什么爆，并整理到大绿婶资料库。"
+policy:
+  allow_implicit_invocation: true

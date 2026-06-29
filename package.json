@@ -1,0 +1,11 @@
+{
+  "name": "da-lv-shen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "python3 -m py_compile skills/da-lv-shen/scripts/*.py",
+    "test": "node --test tests/package.test.js && PYTHONPATH=skills/da-lv-shen python3 -m unittest discover -s skills/da-lv-shen/tests -p 'test_*.py' -v",
+    "package:skill": "python3 scripts/package_da_lv_shen_skill.py"
+  }
+}

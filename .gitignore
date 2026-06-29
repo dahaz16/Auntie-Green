@@ -1,20 +1,32 @@
 .DS_Store
+**/.DS_Store
 node_modules/
 coverage/
 .pytest_cache/
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *.log
 .env
 .env.*
 !.env.example
 .worktrees/
+.tmp/
 
 # Local runtime data and secrets
+app-config.json
+data/analysis-config.json
+data/notes.json
+data/tasks.json
 data/raw/
 data/files/
 data/documents/
+data/analysis-contact-sheets/
+data/notes.before-*.json
 data/secrets.local.json
+dist/
+!dist/.gitkeep
+dist/*.zip
 
 # Local service state
 *.pid
